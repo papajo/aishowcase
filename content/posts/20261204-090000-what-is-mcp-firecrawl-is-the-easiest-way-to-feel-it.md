@@ -38,6 +38,15 @@ Scrapers are old. What is new is the delivery. Because Firecrawl ships as an MCP
 
 That is the pattern to watch in every tool you evaluate this year: does it speak MCP? If yes, it is a part that fits your existing machine. If no, it is another custom cable.
 
+### One real test
+
+I ran the no-key command on a page I know well: my own Tampa Bay Nonprofit Map, a JavaScript app that draws 1,950 nonprofits on a live map. Two runs, same page:
+
+- **Default scrape:** about 164,000 characters back — the page's real text, plus more than 3,100 references to map tile images. Accurate, but heavy. An agent reading that spends most of its budget on tiles.
+- **Main content only** (one added setting): 287 characters — the title, the filters, "1,950 nonprofits", and the contact form. Exactly what a person would say the page is.
+
+Both runs took seconds, cost nothing, and needed no account. The lesson is in the gap: the tool is honest, but the setting is yours to pick. On an app-style page, ask for the main content. On a plain article, the default is fine.
+
 ### Where a solo builder actually uses this
 
 Three jobs from ordinary small-client work:
@@ -49,6 +58,7 @@ Three jobs from ordinary small-client work:
 ### The limits, plainly
 
 - **It reads public pages.** Logins, paywalls and hard bot walls are not its job. If a page needs your account, Firecrawl is not a skeleton key.
+- **App-style pages need the main-content setting,** as the test above shows — the default scrape faithfully includes the furniture.
 - **Cloud is a meter, not a flat rate.** Credits are generous for learning; a crawl-everything habit on big sites will eat them. Local and self-hosted exist for a reason.
 - **Clean is not the same as true.** Firecrawl gives you the page as published, tidied. Checking whether the page is right is still your agent's job — and yours.
 - **You are trusting a pipeline.** Self-hosting keeps the pages on your machines. For client work with any sensitivity, that choice is part of the data sheet you hand the client.
