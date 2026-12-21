@@ -4,7 +4,7 @@ import { DemosClient } from "@/components/demos/DemosClient"
 export const metadata: Metadata = {
   title: "Demos",
   description:
-    "Interactive browser sandboxes for RAG chunking, LoRA adapter sizing, and COBOL-to-Spring Batch byte-parity testing.",
+    "Interactive browser sandboxes for RAG chunking, LoRA adapter sizing, COBOL-to-Spring Batch byte-parity testing, and an enterprise practice-project hub.",
 }
 
 export default function DemosPage() {
