@@ -477,7 +477,7 @@ function EnterprisePracticeHubDemo() {
         <div>
           <h2 className="text-xl font-heading font-bold">Enterprise Practice Hub</h2>
           <p className="text-sm text-muted-foreground">
-            11 enterprise app mockups (ERP, inventory, multi-tenant admin, RAG assistants, SSO) to study and rebuild. Filter, search, and open any card for screens, entities, and build order.
+            11 enterprise app mockups (ERP, inventory, multi-tenant admin, RAG assistants, SSO) to study and rebuild. Each project has a clickable app mockup, architecture and data diagrams, requirements, user stories and a build prompt, plus exercises, sample APIs and an agent API.
           </p>
         </div>
         <a
