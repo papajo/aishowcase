@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enterprise practice projects</title>
-<meta name="claude:search" content="A practice hub page listing enterprise app mockups to study and rebuild: ERP, inventory, AI knowledge assistants, multi-tenant admin and single sign-on. Visitors filter and search project cards and open a detail panel with screens, data entities and build steps. Clean white layout with a yellow accent, like a course catalog or project library.">
+<meta name="claude:search" content="A practice hub listing enterprise app mockups to study and rebuild: ERP, inventory, AI knowledge assistants, multi-tenant admin and single sign-on. Each project opens clickable screen mockups, an architecture diagram, a data diagram, requirements, user stories and a build prompt; the hub also has exercises, sample APIs, an agent API tester and how-to guides. Clean white layout with a yellow accent, like a course catalog or project library.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7eb,#262d35);--panel:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--slate:light-dark(#2b3640,#c9d2da)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7eb,#2a323b);--panel:light-dark(#f5f7f9,#182028);--y:#ffd84a;--slate:light-dark(#2b3640,#c9d2da);--deep:light-dark(#101418,#1c242d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}h1,h2,h3{line-height:1.08;margin:0}
+a{color:inherit}h1,h2,h3,h4{line-height:1.1;margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#101418;border:0;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;min-height:44px}
+.ghost{background:var(--panel);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -24,22 +27,23 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--y);out
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
-.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo i{width:30px;height:30px;border-radius:8px;background:#101418;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
 .logo i::after{content:"";width:12px;height:12px;background:var(--y);border-radius:3px}
 .logo small{display:block;font-weight:500;font-size:13px;color:var(--mute);line-height:1}
 nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;color:var(--slate)}
 nav a:hover,nav a.on{background:var(--panel);color:var(--ink)}
-nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--ink);color:var(--bg);opacity:.9}
+nav .cta{background:var(--y);color:#101418;font-weight:700}nav .cta:hover{background:var(--y);color:#101418;opacity:.9}
 @media(max-width:760px){nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:8px}nav a{flex:none}}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#top"><i></i><span>Kestrel Labs<small>Enterprise practice hub</small></span></a>
-  <nav aria-label="Main">
-    <a class="on" href="#projects">Projects</a><a href="#top">Exercises</a><a href="#top">Sample APIs</a><a href="#top">Agent API</a><a href="#top">How to</a><a href="#top">Log in</a><a class="cta" href="#top">Main site</a>
+  <a class="logo" href="#"><i></i><span>Kestrel Labs<small>Enterprise practice hub</small></span></a>
+  <nav aria-label="Main" id="nav">
+    <a href="#projects" data-r="projects">Projects</a><a href="#exercises" data-r="exercises">Exercises</a><a href="#apis" data-r="apis">Sample APIs</a><a href="#agent" data-r="agent">Agent API</a><a href="#howto" data-r="howto">How to</a><a href="https://aishowcase.qzz.io/admin" target="_top" rel="noopener">Log in</a><a class="cta" href="https://aishowcase.qzz.io/" target="_top" rel="noopener">Main site</a>
   </nav>
 </div></header>
 
+<main id="v-main">
 <style>
 .hero{padding:48px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
@@ -48,43 +52,41 @@ nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--i
 .hero p{font-size:17px;color:var(--slate);max-width:52ch;margin:0 0 24px}
 .stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{font-size:30px;display:block;line-height:1}.stats span{font-size:14px;color:var(--mute)}
 .mock{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 20px 50px -24px #0005;overflow:hidden}
-.bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.scr{display:grid;grid-template-columns:120px minmax(0,1fr);min-height:300px}
-.side{border-right:1px solid var(--line);padding:14px 10px;font-size:13px;color:var(--mute)}
-.side div{padding:6px 8px;border-radius:6px}.side .on{background:var(--y);color:#101418;font-weight:700}
+.bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:center}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bar span{margin-left:8px;font-size:13px;color:var(--mute)}
+.scr{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:300px}
+.side{border-right:1px solid var(--line);padding:14px 10px;font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.side div,.side button{padding:7px 8px;border-radius:6px;text-align:left;background:none;border:0;color:inherit;font-size:13px}
+.side .on{background:var(--y);color:#101418;font-weight:700}
 .main{padding:16px;display:grid;gap:12px;align-content:start}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}.kpi small{font-size:13px;color:var(--mute)}.kpi b{display:block;font-size:20px}
-.rows{background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:13px}
-.rows div{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}.rows div:first-child{border:0;color:var(--mute);font-weight:700}
-.pill{justify-self:start;padding:1px 8px;border-radius:99px;background:var(--panel);font-weight:700}.pill.w{background:var(--y);color:#101418}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--panel);font-weight:700;font-size:13px;border:1px solid var(--line)}.pill.w{background:var(--y);color:#101418;border-color:var(--y)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.scr{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(max-width:560px){.scr{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.side div,.side button{flex:none}}
 </style>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero"><div class="wrap">
   <div>
-    <div class="crumb"><a href="#top">Home</a> / Enterprise projects</div>
+    <div class="crumb"><a href="#">Home</a> / Enterprise projects</div>
     <h1>Real mockups. Real complexity.</h1>
     <p>Complete enterprise app mockups with screens, navigation, data flows and architecture notes. Study each one, then rebuild it on the low-code platform or stack you are learning.</p>
     <div class="stats"><div><b>11</b><span>projects</span></div><div><b>66</b><span>screens</span></div><div><b>9</b><span>course phases</span></div></div>
   </div>
   <div class="mock" aria-label="Sample project screen: export order dashboard">
-    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="bar"><i></i><i></i><i></i><span>Tradewind · Dashboard</span></div>
     <div class="scr">
       <div class="side"><div class="on">Dashboard</div><div>Purchase orders</div><div>Sales orders</div><div>Vendors</div><div>Customers</div><div>Items</div><div>Reports</div></div>
       <div class="main">
         <div class="kpis"><div class="kpi"><small>Open POs</small><b>128</b></div><div class="kpi"><small>Shipped</small><b>342</b></div><div class="kpi"><small>Late</small><b>9</b></div></div>
-        <div class="rows"><div><span>Order</span><span>Customer</span><span>Status</span></div><div><span>SO-24081</span><span>Harbor Foods</span><span class="pill w">In transit</span></div><div><span>SO-24079</span><span>Pinecrest Ltd</span><span class="pill">Packed</span></div><div><span>PO-11302</span><span>Delta Fibers</span><span class="pill">Approved</span></div><div><span>SO-24075</span><span>Orbit Retail</span><span class="pill">Delivered</span></div></div>
+        <table class="tbl"><thead><tr><th>Order</th><th>Customer</th><th>Status</th></tr></thead><tbody><tr><td>SO-24081</td><td>Harbor Foods</td><td><span class="pill w">In transit</span></td></tr><tr><td>SO-24079</td><td>Pinecrest Ltd</td><td><span class="pill">Packed</span></td></tr><tr><td>PO-11302</td><td>Delta Fibers</td><td><span class="pill">Approved</span></td></tr><tr><td>SO-24075</td><td>Orbit Retail</td><td><span class="pill">Delivered</span></td></tr></tbody></table>
       </div>
     </div>
   </div>
 </div></section>
 
 <style>
-.feat{background:var(--ink);color:var(--bg)}
+.feat{background:var(--deep);color:#fff}
 .feat .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
-.feat small{color:var(--y);font-weight:700;font-size:14px}.feat h2{font-size:26px;margin:4px 0}.feat p{margin:0;opacity:.8;max-width:60ch}
-.btn{display:inline-block;background:var(--y);color:#101418;border:0;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;min-height:44px}
+.feat small{color:var(--y);font-weight:700;font-size:14px}.feat h2{font-size:26px;margin:4px 0}.feat p{margin:0;color:#c9d2da;max-width:60ch}
 .phases{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}.phases span{width:30px;height:8px;border-radius:4px;background:var(--y)}
 </style>
 <section class="feat"><div class="wrap">
@@ -94,12 +96,12 @@ nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--i
     <p>One fictional company, nine phases. Build a full product family: back office, onboarding, announcements, AI helpdesk and single sign-on.</p>
     <div class="phases" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </div>
-  <button class="btn" data-open="kestrel-trd">View requirement</button>
+  <button class="btn" data-open="kestrel-trd" data-tab="req">View requirement</button>
 </div></section>
 
 <style>
 .tip{padding:32px 0 8px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .steps div{background:var(--panel);border-radius:12px;padding:16px}
 .steps b{display:block;margin-bottom:4px}.steps span{font-size:14px;color:var(--mute)}
 .tip h2{font-size:20px;margin-bottom:12px}
@@ -108,10 +110,10 @@ nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--i
 <section class="tip"><div class="wrap">
   <h2>How to use these projects</h2>
   <div class="steps">
-    <div><b>Open a mockup</b><span>Click through every screen and menu.</span></div>
-    <div><b>Map the data</b><span>List entities, fields and relations. Check the data diagram.</span></div>
-    <div><b>Find the logic</b><span>Spot validations, roles, timers and integrations.</span></div>
-    <div><b>Rebuild it</b><span>Recreate it on your platform, then compare.</span></div>
+    <div><b>Open a mockup</b><span>Click through every screen in the App view.</span></div>
+    <div><b>Map the data</b><span>Read the data diagram: entities, fields and links.</span></div>
+    <div><b>Find the logic</b><span>Check requirements and user stories for rules and roles.</span></div>
+    <div><b>Rebuild it</b><span>Follow the build order on your platform, then compare.</span></div>
   </div>
 </div></section>
 
@@ -119,27 +121,28 @@ nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--i
 .list{padding:32px 0 56px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 20px}
 .tools h2{font-size:32px;margin-right:auto}
-#q{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:240px}
+.in{font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+#q{width:240px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
-.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);text-align:left;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px #0006}
 .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .new{background:var(--y);color:#101418;font-weight:800;padding:1px 8px;border-radius:99px}
-.card h3{font-size:19px}.card p{margin:0;font-size:15px;color:var(--slate)}
+.card h3 button{all:unset;cursor:pointer;font-size:19px;font-weight:700;line-height:1.2}.card h3 button:hover{text-decoration:underline}
+.card p{margin:0;font-size:15px;color:var(--slate)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--panel)}
-.links{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
-.links button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 8px;border-radius:6px;min-height:36px}.links button:hover{background:var(--panel)}
-.empty{color:var(--mute);padding:20px 0}
+.links{display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.links button{border:0;background:none;font-size:14px;font-weight:700;padding:6px 8px;border-radius:6px;min-height:36px}.links button:hover{background:var(--panel)}
 .note{font-size:13px;color:var(--mute)}
 </style>
 <section class="list" id="projects"><div class="wrap">
-  <div class="tools"><h2>Enterprise projects</h2><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+  <div class="tools"><h2>Enterprise projects</h2><input id="q" class="in" type="search" placeholder="Search projects" aria-label="Search projects"></div>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>No projects match. Try another filter.</p>
+  <p class="note" id="empty" hidden>No projects match. Try another filter.</p>
   <p class="note">All companies, products and data shown are fictional samples.</p>
 </div></section>
 
@@ -148,7 +151,71 @@ nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--i
 .more .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:32px}
 .more h2{font-size:28px}.more .btn{background:#101418;color:#fff}
 </style>
-<section class="more"><div class="wrap"><div><h2>Looking for guided exercises?</h2><p style="margin:4px 0 0">Short, focused tasks with step-by-step help.</p></div><a class="btn" href="#top">Go to exercises</a></div></section>
+<section class="more"><div class="wrap"><div><h2>Looking for guided exercises?</h2><p style="margin:4px 0 0">Short, focused tasks with step-by-step help.</p></div><a class="btn" href="#exercises">Go to exercises</a></div></section>
+</main>
+
+<style>
+.page{padding:40px 0 64px}
+.page h1{font-size:clamp(30px,4vw,44px);margin:8px 0 10px}
+.page .lead{color:var(--slate);max-width:62ch;margin:0 0 28px;font-size:17px}
+.acc{display:grid;gap:10px}
+.acc details{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.acc summary{cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;list-style:none;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{margin-right:auto;font-size:17px}
+.acc summary::after{content:"+";font-size:22px;font-weight:700;color:var(--mute)}.acc details[open] summary::after{content:"–"}
+.acc .bd{padding:0 18px 18px;border-top:1px solid var(--line)}
+.acc ol{padding-left:22px;margin:14px 0 0}.acc li{margin:6px 0}
+.meta{font-size:13px;color:var(--mute)}
+pre.code{background:#101418;color:#e6edf3;border-radius:10px;padding:14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ep code{font:14px ui-monospace,Menlo,Consolas,monospace}.ep .m{background:var(--y);color:#101418;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:13px}
+.ep pre{grid-column:1/-1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="v-exercises" hidden><div class="wrap">
+  <div class="crumb"><a href="#">Home</a> / Exercises</div>
+  <h1>Guided exercises</h1>
+  <p class="lead">Short tasks, 20 to 90 minutes each. Every one uses a screen or rule from the projects, so you can practise a skill before a full build.</p>
+  <div class="acc" id="exList"></div>
+</div></section>
+
+<section class="page" id="v-apis" hidden><div class="wrap">
+  <div class="crumb"><a href="#">Home</a> / Sample APIs</div>
+  <h1>Sample APIs</h1>
+  <p class="lead">Read-only sample endpoints for each project. Use them to practise REST calls, JSON parsing and list screens. Press Try to see the response.</p>
+  <div class="row"><label for="apiP" class="meta">Project</label><select id="apiP" class="in"></select></div>
+  <div class="acc" id="apiList"></div>
+  <p class="note">Responses are generated sample data shown in the page. Base URL: <code>https://api.kestrel.example/v1</code> (fictional).</p>
+</div></section>
+
+<section class="page" id="v-agent" hidden><div class="wrap">
+  <div class="crumb"><a href="#">Home</a> / Agent API</div>
+  <h1>Agent API</h1>
+  <p class="lead">One endpoint an AI agent can call to plan a build. Send a question in plain words; it returns the best-matching project, its screens and entities, and the build order.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin-bottom:10px">Request</h3>
+      <pre class="code">POST /v1/agent/ask
+Content-Type: application/json
+
+{ "question": "how do I build a multi-tenant RAG chat?" }</pre>
+      <h3 style="margin:22px 0 10px">Try it</h3>
+      <form id="agentF" class="row"><input id="agentQ" class="in" style="flex:1" placeholder="Ask about a project or skill" value="multi-tenant document chat"><button class="btn">Ask</button></form>
+      <div class="row" id="agentEx"></div>
+    </div>
+    <div><h3 style="margin-bottom:10px">Response</h3><pre class="code" id="agentOut">Press Ask to see a response.</pre></div>
+  </div>
+</div></section>
+
+<section class="page" id="v-howto" hidden><div class="wrap">
+  <div class="crumb"><a href="#">Home</a> / How to</div>
+  <h1>How-to guides</h1>
+  <p class="lead">Plain checklists for the patterns that repeat across the projects.</p>
+  <div class="acc" id="howList"></div>
+</div></section>
 
 <style>
 footer{padding:40px 0 28px;border-top:1px solid var(--line);font-size:14px}
@@ -160,62 +227,234 @@ footer{padding:40px 0 28px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="#top" style="color:var(--ink)"><i></i><span>Kestrel Labs</span></a><p>A free practice hub with projects, exercises, sample APIs and how-to guides for enterprise app builders.</p></div>
-    <div><h4>Practice</h4><a href="#projects">Projects</a><a href="#top">Exercises</a><a href="#top">Sample APIs</a><a href="#top">How-to guides</a></div>
+    <div><a class="logo" href="#"><i></i><span>Kestrel Labs</span></a><p>A free practice hub with projects, exercises, sample APIs and how-to guides for enterprise app builders.</p></div>
+    <div><h4>Practice</h4><a href="#projects">Projects</a><a href="#exercises">Exercises</a><a href="#apis">Sample APIs</a><a href="#agent">Agent API</a><a href="#howto">How-to guides</a></div>
     <div><h4>Projects</h4><a href="#projects" data-open="tradewind-1">Tradewind phase 1</a><a href="#projects" data-open="tradewind-2">Tradewind phase 2</a><a href="#projects" data-open="stocklens">StockLens</a><a href="#projects" data-open="survey">Survey 2026</a></div>
-    <div><h4>Community</h4><a href="#top">Main site</a><a href="#top">Video channel</a><a href="#top">Newsletter</a></div>
+    <div><h4>AI Showcase</h4><a href="https://aishowcase.qzz.io/" target="_top" rel="noopener">Home</a><a href="https://aishowcase.qzz.io/demos" target="_top" rel="noopener">Demos</a><a href="https://aishowcase.qzz.io/journal" target="_top" rel="noopener">Journal</a><a href="https://aishowcase.qzz.io/contact" target="_top" rel="noopener">Contact</a></div>
   </div>
-  <div class="copy"><span>© 2026 Kestrel Labs (sample brand)</span><span>Low-code · Enterprise patterns · Practice hub</span></div>
+  <div class="copy"><span>© 2026 Kestrel Labs (sample brand) · a proof of concept on AI Showcase</span><span>Low-code · Enterprise patterns · Practice hub</span></div>
 </div></footer>
 
 <style>
-dialog{border:0;border-radius:16px;padding:0;max-width:720px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0007}
-dialog::backdrop{background:#101418aa}
-.dh{background:var(--ink);color:var(--bg);padding:22px 24px;position:relative}
-.dh small{color:var(--y);font-weight:700}.dh h3{font-size:26px;margin-top:4px;padding-right:44px}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;border:0;background:#ffffff22;color:inherit;font-size:22px}
-.db{padding:20px 24px 24px;display:grid;gap:18px}
-.db h4{margin:0 0 6px;font-size:15px}.db ul{margin:0;padding-left:20px}.db li{margin:2px 0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.flow{display:flex;flex-wrap:wrap;gap:6px}.flow span{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:14px}.flow span:first-child{background:var(--y);color:#101418;font-weight:700}
-@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+dialog{border:0;border-radius:16px;padding:0;max-width:1100px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0007;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#101418bb}
+.dh{background:var(--deep);color:#fff;padding:18px 22px 0;position:relative}
+.dh small{color:var(--y);font-weight:700;font-size:14px}.dh h3{font-size:clamp(20px,3vw,26px);margin:4px 0 12px;padding-right:50px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:10px;border:0;background:#ffffff22;color:#fff;font-size:22px}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;color:#c9d2da;padding:10px 14px;border-radius:10px 10px 0 0;font-size:14px;font-weight:700;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.db{padding:22px;overflow:auto;flex:1}
+.db h4{margin:0 0 8px;font-size:16px}.db ul{margin:0;padding-left:20px}.db li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:14px}.flow span:first-child{background:var(--y);color:#101418;font-weight:700}.flow i{color:var(--mute);font-style:normal}
+.sect{display:grid;gap:20px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl th{text-align:left;color:var(--mute);font-weight:700;font-size:13px;background:var(--panel)}.tbl th,.tbl td{white-space:nowrap;padding:8px 10px;border-bottom:1px solid var(--line)}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
+.frm label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:700}.frm .in{color:var(--ink);font-weight:400}
+.frm .act{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute);background:var(--bg)}
+.chat{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.msg{max-width:80%;padding:10px 12px;border-radius:12px;font-size:14px}.me{justify-self:end;background:var(--y);color:#101418}.ai{background:var(--panel)}.ai small{display:block;margin-top:6px;color:var(--mute)}
+.tl{display:grid;gap:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 30px}
+.tl div{position:relative;padding:0 0 14px 12px;border-left:2px solid var(--line);font-size:14px}.tl div::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--y)}.tl div:last-child{padding-bottom:0}
+.hbar{display:grid;grid-template-columns:120px minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:14px;margin:6px 0}.hbar i{display:block;height:14px;border-radius:4px;background:var(--y)}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.sw span{width:40px;height:22px;border-radius:99px;background:var(--y);position:relative}.sw span::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#101418}.sw span.off{background:var(--line)}.sw span.off::after{left:3px;right:auto;background:var(--bg)}
+.login{max-width:340px;margin:20px auto;display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px}
+.arch{display:grid;gap:8px}
+.lay{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.lay b{font-size:14px;color:var(--mute)}
+.lay div{display:flex;flex-wrap:wrap;gap:8px}
+.lay span{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+.lay:first-child span{background:var(--y);color:#101418;border-color:var(--y)}
+.arr{padding-left:132px;color:var(--mute);font-size:18px;line-height:1}
+.erd{position:relative}
+.erd svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.erd .eg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px;position:relative}
+.ebox{background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;font-size:13px;position:relative;z-index:1}
+.ebox b{display:block;background:var(--deep);color:#fff;padding:6px 10px;font-size:14px}
+.ebox div{padding:4px 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px}
+.ebox .pk{font-weight:700}.ebox em{font-style:normal;color:var(--mute);font-size:12px}
+.doc h4{margin-top:18px}.doc p{margin:6px 0;max-width:75ch}
+.rq{display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 12px;font-size:15px}.rq b{color:var(--mute)}
+.story{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}.story small{display:block;color:var(--mute);margin-top:4px}
+@media(max-width:700px){.erd .eg{grid-template-columns:minmax(0,1fr)}.frm{grid-template-columns:minmax(0,1fr)}.lay{grid-template-columns:minmax(0,1fr)}.arr{padding-left:12px}.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
-<dialog id="dlg" aria-labelledby="dt"><div class="dh"><small id="dk"></small><h3 id="dt"></h3><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><small id="dk"></small><h3 id="dt"></h3><button class="x" id="dx" aria-label="Close">×</button><div class="tabs" role="tablist" id="tabs"></div></div><div class="db" id="dbody"></div></dialog>
 
 <script>
 {
+const C=["Harbor Foods","Pinecrest Ltd","Delta Fibers","Orbit Retail","Northgate Supply","Bluewater Trading"],
+PPL=["Ana Ruiz","Ben Okafor","Chen Wei","Dara Singh","Eli Novak","Fatima Haddad"],
+POOL={Vendor:C,Customer:C.slice().reverse(),Carrier:["SwiftLine","Oceanic Freight","TransAtlas","Roadway Cargo"],Tenant:["North College","East College","City Campus","West Institute"],Department:["Finance","Health","Transport","Education","Housing"],Product:["Broadcast","CampusMind","Onboard","KestrelONE","Backoffice"],Item:["Cotton yarn","Steel bolts","Ceramic tiles","Paper rolls","LED panels","Glass jars"],Category:["Textiles","Hardware","Packaging","Lighting"],Role:["Admin","Manager","Staff","Viewer"],Permission:["orders.edit","users.manage","reports.view","export.run"],Student:PPL,User:PPL,Respondent:PPL,TenantAdmin:PPL.slice(2),Document:["Student handbook","Fee policy","Exam rules","Leave policy","IT guide","Library rules"],UploadedDoc:["Staff handbook.pdf"],Survey:["Vendor quality 2026","Campus services","Staff pulse"],Audience:["All staff","Students","Faculty"],Announcement:["Holiday schedule","System upgrade on Friday","New intake opens","Policy update"],Ticket:["Cannot log in","Fee receipt missing","Exam date clash","Wi-Fi not working"],Conversation:["Leave rules","Budget codes","Travel claims"],Program:["Computer science","Business","Nursing"]},
+ST=["Open","In progress","Done","On hold"];
 const P=[
-{id:"tradewind-1",t:"Tradewind Export Suite, phase 1",cat:"ERP",lvl:"Beginner to intermediate",n:"11 screens",d:"Import and export ERP with purchase orders, sales orders, vendors, customers, items, categories and reports.",tags:["ERP","CRUD","Reports"],links:["Dashboard","Architecture","Data diagram"],scr:["Dashboard","Purchase order list","Purchase order detail","Sales order list","Sales order detail","Vendors","Customers","Items","Categories","Reports","Settings"],ent:["Vendor","Customer","Item","Category","PurchaseOrder","SalesOrder","OrderLine"],steps:["Model entities","Build lists","Build detail forms","Order totals logic","Reports"]},
-{id:"tradewind-2",t:"Tradewind Export Suite, phase 2",cat:"ERP",lvl:"Intermediate to advanced",n:"13 screens",d:"Adds a logistics dashboard with shipment tracking, role-based user management, advanced reports and integration patterns.",tags:["ERP+","Roles","Integrations"],links:["Dashboard","Architecture","Data diagram"],scr:["Logistics dashboard","Shipment tracker","Shipment detail","Carrier list","Users","Roles","Permissions","Advanced reports","Export to file","Audit log","Notifications","Integration settings","Profile"],ent:["Shipment","Carrier","TrackingEvent","User","Role","Permission","AuditLog"],steps:["Extend phase 1 model","Roles and permissions","Tracking timeline","Carrier REST sync","Advanced reports"]},
-{id:"stocklens",t:"StockLens: inventory correction tool",cat:"Inventory",lvl:"Beginner",n:"3 screens",d:"Stock dashboard, low-stock alerts, an inline quick-edit panel, and item and category management. Good practice for list views and inline editing.",tags:["Inventory","Inline edit","Lists"],links:["Dashboard"],scr:["Stock dashboard","Items with quick edit","Categories"],ent:["Item","Category","StockAdjustment"],steps:["Model items","List with filters","Inline edit panel","Low-stock rule"]},
-{id:"survey",t:"Survey 2026: 10 enterprise integration patterns",cat:"Full stack",lvl:"Advanced",n:"4 screens",nw:1,d:"Async file processing with a workflow engine, cloud file upload, timer-based vendor sync, REST and JSON, spreadsheet import and export, and a live KPI dashboard.",tags:["Async jobs","File storage","Timers","REST"],links:["Dashboard","Login","Survey list"],scr:["Login","KPI dashboard","Survey list","Survey upload"],ent:["Survey","Respondent","UploadJob","Vendor","SyncLog"],steps:["Upload to storage","Queue async job","Parse spreadsheet","Timer sync","Live KPIs"]},
-{id:"campusmind",t:"CampusMind: AI-powered campus helpdesk",cat:"AI",n:"6 screens",nw:1,d:"Support and knowledge platform for colleges. Students raise tickets and an AI assistant answers from uploaded documents through a retrieval pipeline. Three requirement phases.",tags:["AI","RAG","Vector search","Tickets"],links:["App","Requirements"],scr:["Student home","Raise ticket","My tickets","AI assistant chat","Admin documents","Ticket queue"],ent:["Student","Ticket","Document","Chunk","ChatMessage"],steps:["Ticketing basics","Document upload","Chunk and index","Ask with sources","Hand off to staff"]},
-{id:"kestrel-bo",t:"Kestrel Backoffice: multi-product administration",cat:"Multi-tenant",n:"5 screens",d:"Manage products, roles, tenants, tenant admins, provisioning and back-office access from one place.",tags:["Standalone","C# web app","SQL database"],links:["App","Requirements","User stories","Architecture"],scr:["Products","Tenants","Tenant admins","Roles","Provisioning"],ent:["Product","Tenant","TenantAdmin","Role","Provisioning"],steps:["Tenant model","Product catalog","Admin invites","Provisioning flow"]},
-{id:"kestrel-bc",t:"Kestrel Broadcast: multi-tenant announcements",cat:"Multi-tenant",n:"3 screens",d:"A small announcements product used to teach web development, cloud VM deployment, tenant isolation and shared sign-on with CampusMind.",tags:["Phase 9","C# web app","SSO"],links:["App","Requirements","Architecture"],scr:["Announcements","Compose","Audience settings"],ent:["Announcement","Tenant","Audience"],steps:["Tenant filter on every query","Compose and publish","Deploy to a VM","Add sign-on"]},
-{id:"kestrel-sso",t:"Kestrel SSO: one login across products",cat:"Security",n:"Guide, 4 parts",guide:1,d:"Not a project but a cross-product epic. One company login across all Kestrel products using standard OpenID Connect.",tags:["OIDC","SSO","Provisioning"],links:["Part 1","Part 2","Part 3","Part 4"],scr:["Part 1: identity provider setup","Part 2: database and user provisioning","Part 3: Broadcast login","Part 4: CampusMind login"],ent:["User","Tenant","ProductAccess"],steps:["Register app","Map claims","Provision users","Wire each product"]},
-{id:"kestrel-ob",t:"Kestrel Onboard: student onboarding",cat:"Multi-tenant",n:"3 screens",d:"Tenant-isolated student profiles and document management with product-specific roles.",tags:["Multi-tenant","File storage","Roles"],links:["App","Requirements","User stories","Architecture"],scr:["Student list","Student profile","Documents"],ent:["Student","Document","Tenant","Role"],steps:["Profile model","Secure file upload","Role checks","Tenant isolation tests"]},
-{id:"docpilot",t:"DocPilot: document knowledge assistant",cat:"AI",n:"2 pages",nw:1,d:"Public, no-login, no-database app. Upload one document, chunk and index it, then ask questions answered through vector search and an LLM.",tags:["AI","MVC web app","Vector search"],links:["App","Architecture","Workflow"],scr:["Upload","Ask"],ent:["In-memory index only"],steps:["Upload","Chunk","Embed and index","Retrieve top chunks","Answer with citations"]},
-{id:"kestrel-one",t:"KestrelONE: enterprise AI knowledge platform",cat:"AI",n:"16 screens",nw:1,d:"Multi-tenant SaaS for five public-sector departments. Tenant admins upload PDF and Word files; staff query them through an AI chat. Includes a companion mobile app.",tags:["AI","Multi-tenant","Mobile"],links:["App","Requirements"],scr:["Login","Department picker","Home","AI chat","Chat history","Sources viewer","Admin dashboard","Document library","Upload","Index status","Users","Roles","Usage","Settings","Mobile chat","Mobile history"],ent:["Department","User","Document","Chunk","Conversation","UsageRecord"],steps:["Tenant setup","Document pipeline","Chat with sources","Usage limits","Mobile app"]},
-{id:"kestrel-trd",t:"Kestrel Labs technical product requirement",cat:"Course",n:"9 phases",hide:1,d:"The full product family built over nine phases.",tags:[],links:[],scr:["1 Back office","2 Tenants and roles","3 Onboarding","4 File storage","5 AI helpdesk","6 Retrieval pipeline","7 Reporting","8 Deployment","9 Broadcast and SSO"],ent:["Product","Tenant","User","Role","Document"],steps:["Read the requirement","Plan the data","Build phase by phase","Review against the spec"]}
+{id:"tradewind-1",t:"Tradewind Export Suite, phase 1",cat:"ERP",lvl:"Beginner to intermediate",n:"11 screens",d:"Import and export ERP with purchase orders, sales orders, vendors, customers, items, categories and reports.",tags:["ERP","CRUD","Reports"],links:["Dashboard","Architecture","Data diagram"],roles:["Admin","Purchasing clerk","Sales clerk"],
+scr:["Dashboard","Purchase order list","Purchase order detail","Sales order list","Sales order detail","Vendors","Customers","Items","Categories","Reports","Settings"],
+ent:{Vendor:"Name,Country,Email",Customer:"Name,Country,Email",Category:"Name",Item:"Name,Category>,UnitPrice,Stock",PurchaseOrder:"Number,Vendor>,OrderDate,Status,Total",SalesOrder:"Number,Customer>,OrderDate,Status,Total",OrderLine:"SalesOrder>,Item>,Qty,Price"},
+arch:[["Client","Web app (responsive)"],["Logic","Order service","Totals and pricing","Report queries"],["Integration","CSV export"],["Data","Relational database"]],
+steps:["Model entities","Build lists","Build detail forms","Order totals logic","Reports"]},
+{id:"tradewind-2",t:"Tradewind Export Suite, phase 2",cat:"ERP",lvl:"Intermediate to advanced",n:"13 screens",d:"Adds a logistics dashboard with shipment tracking, role-based user management, advanced reports and integration patterns.",tags:["ERP+","Roles","Integrations"],links:["Dashboard","Architecture","Data diagram"],roles:["Admin","Logistics manager","Sales clerk"],
+scr:["Logistics dashboard","Shipment tracker","Shipment detail","Carrier list","Users","Roles","Permissions","Advanced reports","Export to file","Audit log","Notifications","Integration settings","Profile"],
+ent:{Carrier:"Name,Country,Email",Shipment:"Number,Carrier>,Customer,Status,ShipDate",TrackingEvent:"Shipment>,Status,EventDate,Location",Role:"Name",Permission:"Name,Role>",User:"Name,Email,Role>",AuditLog:"User>,Action,EventDate"},
+arch:[["Client","Web app","Email alerts"],["Logic","Role checks","Shipment tracker","Report engine"],["Integration","Carrier REST API","Scheduled sync job","File export"],["Data","Relational database","Audit log"]],
+steps:["Extend phase 1 model","Roles and permissions","Tracking timeline","Carrier REST sync","Advanced reports"]},
+{id:"stocklens",t:"StockLens: inventory correction tool",cat:"Inventory",lvl:"Beginner",n:"3 screens",d:"Stock dashboard, low-stock alerts, an inline quick-edit panel, and item and category management. Good practice for list views and inline editing.",tags:["Inventory","Inline edit","Lists"],links:["Dashboard","Data diagram"],roles:["Store manager","Stock clerk"],
+scr:["Stock dashboard","Items with quick edit","Categories"],
+ent:{Category:"Name",Item:"Name,Category>,Stock,ReorderLevel,UnitPrice",StockAdjustment:"Item>,Qty,Reason,EventDate"},
+arch:[["Client","Web app"],["Logic","Low-stock rule","Quick-edit save"],["Integration","None (standalone)"],["Data","Relational database"]],
+steps:["Model items","List with filters","Inline edit panel","Low-stock rule"]},
+{id:"survey",t:"Survey 2026: 10 enterprise integration patterns",cat:"Full stack",lvl:"Advanced",n:"4 screens",nw:1,d:"Async file processing with a workflow engine, cloud file upload, timer-based vendor sync, REST and JSON, spreadsheet import and export, and a live KPI dashboard.",tags:["Async jobs","File storage","Timers","REST"],links:["Dashboard","Login","Survey list","Architecture"],roles:["Admin","Analyst"],
+scr:["Login","KPI dashboard","Survey list","Survey upload"],
+ent:{Survey:"Name,Status,DueDate",Respondent:"Name,Email,Survey>",UploadJob:"Survey>,FileName,Status,StartedAt",Vendor:"Name,Country,LastSync",SyncLog:"Vendor>,Status,EventDate,Count"},
+arch:[["Client","Web app","Live KPI dashboard"],["Logic","Async job queue","Spreadsheet parser","Nightly vendor sync timer"],["Integration","Cloud file storage","Vendor REST/JSON API","Spreadsheet import/export"],["Data","Relational database"]],
+steps:["Upload to storage","Queue async job","Parse spreadsheet","Timer sync","Live KPIs"]},
+{id:"campusmind",t:"CampusMind: AI-powered campus helpdesk",cat:"AI",n:"6 screens",nw:1,d:"Support and knowledge platform for colleges. Students raise tickets and an AI assistant answers from uploaded documents through a retrieval pipeline. Three requirement phases.",tags:["AI","RAG","Vector search","Tickets"],links:["App","Requirements","Architecture"],roles:["Student","Support staff","Admin"],
+scr:["Student home","Raise ticket","My tickets","AI assistant chat","Admin documents","Ticket queue"],
+ent:{Student:"Name,Email,Program",Ticket:"Number,Student>,Title,Status,CreatedAt",Document:"Title,FileName,Status,UploadedAt",Chunk:"Document>,Position,Tokens",ChatMessage:"Student>,Question,CreatedAt"},
+arch:[["Client","Student web app","Staff console"],["Logic","Ticket workflow","Retrieval (top-k chunks)","Answer with sources"],["Integration","Embedding model API","LLM API","Vector index"],["Data","Relational database","File storage"]],
+steps:["Ticketing basics","Document upload","Chunk and index","Ask with sources","Hand off to staff"]},
+{id:"kestrel-bo",t:"Kestrel Backoffice: multi-product administration",cat:"Multi-tenant",n:"5 screens",d:"Manage products, roles, tenants, tenant admins, provisioning and back-office access from one place.",tags:["Standalone","C# web app","SQL database"],links:["App","Requirements","User stories","Architecture"],roles:["Platform admin","Tenant admin"],
+scr:["Products","Tenants","Tenant admins","Roles","Provisioning"],
+ent:{Product:"Name,Code,Status",Tenant:"Name,Code,Status",TenantAdmin:"Name,Email,Tenant>",Role:"Name,Product>",Provisioning:"Tenant>,Product>,Status,EventDate"},
+arch:[["Client","Web app"],["Logic","Provisioning service","Role management"],["Integration","Email invites"],["Data","SQL database"]],
+steps:["Tenant model","Product catalog","Admin invites","Provisioning flow"]},
+{id:"kestrel-bc",t:"Kestrel Broadcast: multi-tenant announcements",cat:"Multi-tenant",n:"3 screens",d:"A small announcements product used to teach web development, cloud VM deployment, tenant isolation and shared sign-on with CampusMind.",tags:["Phase 9","C# web app","SSO"],links:["App","Requirements","Architecture"],roles:["Tenant admin","Staff","Reader"],
+scr:["Announcements","Compose","Audience settings"],
+ent:{Tenant:"Name,Code",Audience:"Name,Tenant>",Announcement:"Title,Audience>,Status,PublishedAt"},
+arch:[["Client","Web app"],["Logic","Tenant filter on every query","Publish workflow"],["Integration","OIDC sign-on","Cloud VM hosting"],["Data","SQL database"]],
+steps:["Tenant filter on every query","Compose and publish","Deploy to a VM","Add sign-on"]},
+{id:"kestrel-sso",t:"Kestrel SSO: one login across products",cat:"Security",n:"Guide, 4 parts",guide:1,d:"Not a project but a cross-product epic. One company login across all Kestrel products using standard OpenID Connect.",tags:["OIDC","SSO","Provisioning"],links:["Part 1","Part 2","Part 3","Part 4"],roles:["Platform admin","User"],
+scr:[],
+ent:{Tenant:"Name,Code",User:"Name,Email,Tenant>",ProductAccess:"User>,Product,Role"},
+arch:[["Client","Broadcast","CampusMind","Onboard"],["Logic","Claims mapping","User provisioning"],["Integration","Identity provider (OIDC)"],["Data","SQL users table"]],
+parts:[["Identity provider setup",["Create one app registration per product, or one shared registration with several redirect URIs.","Add redirect URIs for each environment (dev, test, prod).","Choose the scopes: openid, profile, email.","Store the client ID and secret in each app's secret store, never in code."]],["Database and user provisioning",["Add an ExternalId column to the User table to hold the provider's subject (sub) claim.","On first login, match by email, then save ExternalId.","Create ProductAccess rows so a user only reaches products they are allowed to use.","Deny login when the user has no tenant."]],["Broadcast login",["Add the OIDC middleware and point it at the provider's discovery URL.","After login, read sub, email and tenant claims.","Look up the user, set the session tenant and role.","Test: a user from North College must never see East College announcements."]],["CampusMind login",["Reuse the same provider and user table.","Map the Student role from ProductAccess.","Sign out from one product signs out of the provider session.","Test single sign-on: log in to Broadcast, open CampusMind, no second login."]]],
+steps:["Register app","Map claims","Provision users","Wire each product"]},
+{id:"kestrel-ob",t:"Kestrel Onboard: student onboarding",cat:"Multi-tenant",n:"3 screens",d:"Tenant-isolated student profiles and document management with product-specific roles.",tags:["Multi-tenant","File storage","Roles"],links:["App","Requirements","User stories","Build prompt"],roles:["Tenant admin","Advisor","Student"],
+scr:["Student list","Student profile","Documents"],
+ent:{Tenant:"Name,Code",Student:"Name,Email,Tenant>,Status",Document:"Student>,FileName,Status,UploadedAt"},
+arch:[["Client","Web app"],["Logic","Role checks","Tenant isolation"],["Integration","Cloud file storage","OIDC sign-on"],["Data","SQL database"]],
+steps:["Profile model","Secure file upload","Role checks","Tenant isolation tests"]},
+{id:"docpilot",t:"DocPilot: document knowledge assistant",cat:"AI",n:"2 pages",nw:1,d:"Public, no-login, no-database app. Upload one document, chunk and index it, then ask questions answered through vector search and an LLM.",tags:["AI","MVC web app","Vector search"],links:["App","Architecture","Workflow","Build prompt"],roles:["Visitor"],
+scr:["Upload","Ask"],
+ent:{UploadedDoc:"Name,Pages",Chunk:"UploadedDoc>,Position,Tokens"},
+arch:[["Client","Upload page","Ask page"],["Logic","Chunker","Retriever (top-k)"],["Integration","Embedding API","LLM API"],["Data","In-memory vector index (no database)"]],
+steps:["Upload","Chunk","Embed and index","Retrieve top chunks","Answer with citations"]},
+{id:"kestrel-one",t:"KestrelONE: enterprise AI knowledge platform",cat:"AI",n:"16 screens",nw:1,d:"Multi-tenant SaaS for five public-sector departments. Tenant admins upload PDF and Word documents; staff query them through an AI chat. Includes a companion mobile app.",tags:["AI","Multi-tenant","Mobile"],links:["App","Requirements","Architecture","Data diagram"],roles:["Department admin","Staff"],
+scr:["Login","Department picker","Home","AI chat","Chat history","Sources viewer","Admin dashboard","Document library","Upload","Index status","Users","Roles","Usage","Settings","Mobile chat","Mobile history"],
+ent:{Department:"Name,Code,Status",User:"Name,Email,Department>,Role",Document:"Title,Department>,Status,UploadedAt",Chunk:"Document>,Position,Tokens",Conversation:"Title,User>,CreatedAt",UsageRecord:"Department>,Count,EventDate"},
+arch:[["Client","Web app","Mobile app"],["Logic","Tenant router","Document pipeline","Chat with sources","Usage limits"],["Integration","Managed LLM service","Embedding API","Vector index"],["Data","Relational database","File storage"]],
+steps:["Tenant setup","Document pipeline","Chat with sources","Usage limits","Mobile app"]},
+{id:"kestrel-trd",t:"Kestrel Labs technical product requirement",cat:"Course",n:"9 phases",hide:1,d:"The full product family built over nine phases. Each phase adds one product or one platform skill, on the same tenants and users.",tags:[],links:[],roles:["Platform admin","Tenant admin","Staff","Student"],
+fr:["Products, tenants and back-office admins in one app.","Each tenant gets its own roles; every query filters by tenant.","Tenant admins add students and their profiles.","Students upload documents to private cloud storage.","Students raise tickets; staff answer them in a queue.","Uploaded documents are chunked and indexed so the AI assistant answers with sources.","Monthly ticket, document and usage reports with export.","Each product is deployed to a cloud VM with separate dev and prod settings.","Announcements per tenant, and one company login across all products."],
+scr:["1 Back office","2 Tenants and roles","3 Onboarding","4 File storage","5 AI helpdesk","6 Retrieval pipeline","7 Reporting","8 Deployment","9 Broadcast and SSO"],
+ent:{Tenant:"Name,Code,Status",Product:"Name,Code",User:"Name,Email,Tenant>",Role:"Name,Product>",Document:"Title,Tenant>,Status"},
+arch:[["Client","Backoffice","Onboard","CampusMind","Broadcast"],["Logic","Tenant isolation","Roles per product","Retrieval pipeline"],["Integration","OIDC sign-on","File storage","LLM and embedding APIs"],["Data","Shared SQL database"]],
+steps:["Read the requirement","Plan the data","Build phase by phase","Review against the spec"]}
 ];
-const $=s=>document.querySelector(s),list=P.filter(p=>!p.hide);
-const cats=["All",...new Set(list.map(p=>p.cat))];let cat="All";
-const chips=$("#chips"),grid=$("#grid"),q=$("#q");
-const drawChips=()=>chips.innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
-const draw=()=>{const s=q.value.trim().toLowerCase();const r=list.filter(p=>(cat==="All"||p.cat===cat)&&(!s||(p.t+p.d+p.tags.join(' ')).toLowerCase().includes(s)));
-grid.innerHTML=r.map(p=>`<article class="card"><div class="top"><span>${p.cat}${p.lvl?' · '+p.lvl:''}</span>${p.nw?'<span class="new">New</span>':p.guide?'<span class="new">Guide</span>':''}</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}<span>${p.n}</span></div><div class="links">${p.links.map(l=>`<button data-open="${p.id}">${l}</button>`).join('')}</div></article>`).join('');
-$("#empty").hidden=r.length>0};
-chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawChips();draw()});
-q.addEventListener('input',draw);
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const fields=(p,e)=>p.ent[e].split(',').map(f=>({n:f.replace('>',''),fk:f.endsWith('>')}));
+const pool=e=>POOL[e]||C;
+function val(e,f,i){const n=f.n;
+ if(f.fk)return pool(n)[i%pool(n).length];
+ if(/^(Name|Title)$/.test(n))return pool(e)[i%pool(e).length];
+ if(n==="Email")return pool(e)[i%pool(e).length].split(' ')[0].toLowerCase().replace(/\W/g,'')+"@example.org";
+ if(/Date|At$|LastSync/.test(n))return "2026-12-"+String(2+i*3).padStart(2,'0');
+ if(n==="Status")return ST[i%4];
+ if(/Total|Price/.test(n))return "$"+(1250+i*735).toLocaleString('en-US');
+ if(/^(Stock|Qty|Count|Tokens|Pages|ReorderLevel|Position)$/.test(n))return String(n==="ReorderLevel"?20:n==="Position"?i+1:n==="Tokens"?480+i*12:(i*37+8)%140);
+ if(n==="Number")return e.replace(/[a-z]/g,'')+"-"+(24081-i*2);
+ if(n==="Code")return pool(e)[i%pool(e).length].replace(/\W/g,'').slice(0,3).toUpperCase();
+ if(n==="Country")return ["India","Kenya","Brazil","Vietnam","Mexico","Spain"][i%6];
+ if(n==="FileName")return POOL.Document[i%6].toLowerCase().replace(/ /g,'-')+".pdf";
+ if(n==="Reason")return ["Damaged","Count fix","Returned","Found"][i%4];
+ if(n==="Action")return ["Login","Edit order","Export","Role change"][i%4];
+ if(n==="Location")return ["Valencia port","Mumbai hub","At sea","Customer dock"][i%4];
+ if(n==="Question")return ["How many leave days do I get?","When is the fee deadline?","Can I change my course?"][i%3];
+ if(n==="Customer")return C[i%6];
+ if(n==="Product")return POOL.Product[i%5];
+ if(n==="Role")return POOL.Role[i%4];
+ if(n==="Program")return POOL.Program[i%3];
+ return "Sample";}
+const rows=(p,e,k=4)=>Array.from({length:k},(_,i)=>Object.fromEntries(fields(p,e).map(f=>[f.n,val(e,f,i)])));
+const label=n=>n.replace(/([a-z])([A-Z])/g,'$1 $2');
+const ents=p=>Object.keys(p.ent);
+function matchEnt(p,s){const k=s.toLowerCase().replace(/\s/g,'');const es=ents(p).slice().sort((a,b)=>b.length-a.length);return es.find(e=>k.includes(e.toLowerCase()))||es.find(e=>k.includes(e.toLowerCase().slice(0,5)))||ents(p).find(e=>p.ent[e].includes('Status'))||ents(p)[0]}
+function kind(s){s=s.toLowerCase();
+ if(/login/.test(s))return"login";if(/chat|assistant|^ask/.test(s))return"chat";if(/upload|documents$|library/.test(s))return"upload";
+ if(/dashboard|home|usage/.test(s))return"dash";if(/report|export/.test(s))return"report";if(/tracker|history|audit|index status|notifications/.test(s))return"timeline";
+ if(/settings|permissions/.test(s))return"settings";if(/detail|compose|raise|profile|quick edit/.test(s))return"form";return"list"}
+const pill=v=>/Done|Open|Approved/.test(v)?`<span class="pill w">${esc(v)}</span>`:/In progress|On hold/.test(v)?`<span class="pill">${esc(v)}</span>`:esc(v);
+const table=(p,e,k=5)=>{const fs=fields(p,e),r=rows(p,e,k);return `<div class="scroll"><table class="tbl"><thead><tr>${fs.map(f=>`<th>${label(f.n)}</th>`).join('')}</tr></thead><tbody>${r.map(o=>`<tr>${fs.map(f=>`<td>${f.n==="Status"?pill(o[f.n]):esc(o[f.n])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+function screen(p,s){const e=matchEnt(p,s),k=kind(s),r=rows(p,e,1)[0],T=`<h4>${esc(s)}</h4>`;
+ if(k==="login")return `<div class="login"><h4>Sign in</h4><input class="in" placeholder="Work email" aria-label="Work email"><button class="btn">Continue with company sign-on</button><span class="meta">Single sign-on through your organisation.</span></div>`;
+ if(k==="chat")return T+`<div class="chat"><div class="msg me">How many leave days do new staff get?</div><div class="msg ai">New staff get 18 days of paid leave in the first year, rising to 22 after two years.<small>Source: ${esc(POOL.Document[3])}, page 4</small></div><div class="msg me">Can I carry days over?</div><div class="msg ai">Yes, up to 5 days into the next year.<small>Source: ${esc(POOL.Document[3])}, page 5</small></div><input class="in" placeholder="Ask a question" aria-label="Ask a question"></div>`;
+ if(k==="upload")return T+`<div class="drop"><b>Drop PDF or Word files here</b><br>or choose files · up to 20 MB each</div>`+table(p,e,3);
+ if(k==="dash"){const r4=rows(p,e,8),c=st=>r4.filter(o=>o.Status===st).length*16+(st.length%7);return T+`<div class="kpis"><div class="kpi"><small>Total ${label(e).toLowerCase()}s</small><b>${120+ents(p).length*17}</b></div><div class="kpi"><small>Open</small><b>${c("Open")}</b></div><div class="kpi"><small>Needs attention</small><b>${c("On hold")}</b></div></div>`+table(p,e,4)}
+ if(k==="report")return T+`<div class="tbl" style="padding:14px">${["Jul","Aug","Sep","Oct","Nov","Dec"].map((m,i)=>{const v=[42,58,51,66,73,88][i];return `<div class="hbar"><span>${m} 2026</span><i style="width:${v}%"></i><b>${v*4}</b></div>`}).join('')}</div><div class="row" style="margin-top:12px"><button class="btn ghost">Export spreadsheet</button><button class="btn ghost">Export CSV</button></div>`;
+ if(k==="timeline")return T+`<div class="tl">${rows(p,e,5).map(o=>`<div><b>${esc(o.Status||o.Action||o.Name||o.Title)}</b> · ${esc(Object.values(o)[0])}<br><span class="meta">${esc(o.EventDate||o.CreatedAt||o.UploadedAt||o.StartedAt||"2026-12-10")}${o.Location?" · "+esc(o.Location):""}</span></div>`).join('')}</div>`;
+ if(k==="settings")return T+`<div class="tbl" style="padding:4px 16px">${["Email alerts","Daily summary","Two-step sign-in","Allow file export","Audit every change"].map((x,i)=>`<div class="sw">${x}<span class="${i%3===1?'off':''}"></span></div>`).join('')}</div>`;
+ if(k==="form")return T+`<form class="frm" onsubmit="return false">${fields(p,e).map(f=>`<label>${label(f.n)}${f.fk?`<select class="in">${pool(f.n).slice(0,4).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input class="in" value="${esc(r[f.n])}">`}</label>`).join('')}<div class="act"><button class="btn ghost" type="button">Cancel</button><button class="btn" type="button">Save</button></div></form>`;
+ return T+`<div class="row"><input class="in" placeholder="Search ${esc(s.toLowerCase())}" aria-label="Search"><button class="btn">New</button></div>`+table(p,e,5)}
+function viewApp(p,s){const i=Math.max(0,p.scr.indexOf(s));return `<div class="mock"><div class="bar"><i></i><i></i><i></i><span>${esc(p.t.split(':')[0])} · ${esc(p.scr[i])}</span></div><div class="scr"><div class="side">${p.scr.map((x,j)=>`<button class="${j===i?'on':''}" data-scr="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="main">${screen(p,p.scr[i])}</div></div></div><p class="note">Clickable mockup with sample data. Pick a screen on the left.</p>`}
+const viewArch=p=>`<div class="arch">${p.arch.map((l,i)=>(i?'<div class="arr">↓</div>':'')+`<div class="lay"><b>${l[0]}</b><div>${l.slice(1).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}</div><div class="doc" style="margin-top:20px"><h4>Notes</h4><p>Requests flow top to bottom: the client calls the logic layer, which calls outside services and reads or writes data. ${p.tags.some(t=>/tenant/i.test(t))||/tenant/i.test(p.d)?'Every query is filtered by the signed-in user\'s tenant, in the logic layer, never in the client.':'Keep business rules in the logic layer so every screen applies them the same way.'}</p></div>`;
+const viewData=p=>`<div class="erd" id="erd"><svg id="erdL" aria-hidden="true"></svg><div class="eg">${ents(p).map(e=>`<div class="ebox" data-e="${e}"><b>${e}</b><div class="pk"><span>Id</span><em>key</em></div>${fields(p,e).map(f=>`<div><span>${f.n}${f.fk?'Id':''}</span><em>${f.fk?'→ '+f.n:/Date|At$|Sync/.test(f.n)?'date':/Total|Price/.test(f.n)?'decimal':/^(Qty|Stock|Count|Tokens|Pages|ReorderLevel|Position)$/.test(f.n)?'int':'text'}</em></div>`).join('')}</div>`).join('')}</div></div><div class="doc"><h4>Relationships</h4><ul>${ents(p).flatMap(e=>fields(p,e).filter(f=>f.fk).map(f=>`<li>One ${f.n} has many ${e}${p.ent[f.n]?'':' (from another module)'}</li>`)).join('')||'<li>No links between entities.</li>'}</ul></div>`;
+function drawErd(){const w=$("#erd");if(!w)return;const svg=$("#erdL"),b=w.getBoundingClientRect(),bx={};w.querySelectorAll('.ebox').forEach(x=>{const r=x.getBoundingClientRect();bx[x.dataset.e]={x:r.left-b.left+r.width/2,y:r.top-b.top+r.height/2}});const p=cur;let h='';ents(p).forEach(e=>fields(p,e).filter(f=>f.fk&&bx[f.n]).forEach(f=>{const a=bx[f.n],c=bx[e];h+=`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="#e0b400" stroke-width="2"/>`}));svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);svg.innerHTML=h}
+const ro=new ResizeObserver(drawErd);
+const verb={list:"browse and search",form:"create and edit",dash:"see key numbers for",chat:"ask questions about",upload:"upload",report:"run reports on",timeline:"follow the history of",settings:"change settings for",login:"sign in to"};
+const fr={list:e=>`Search, sort and page through ${label(e).toLowerCase()} records; open one record.`,form:e=>`Create and edit a ${label(e).toLowerCase()}; required fields are checked before saving.`,dash:e=>`Show key counts and the latest ${label(e).toLowerCase()} records at a glance.`,chat:()=>"Answer questions from uploaded documents and show the source of each answer.",upload:()=>"Accept PDF and Word files, store them, and show their processing status.",report:()=>"Show totals by month and export them to a spreadsheet or CSV.",timeline:e=>`Show ${label(e).toLowerCase()} events in time order.`,settings:()=>"Let admins switch alerts and security options on or off.",login:()=>"Sign users in through company single sign-on."};
+function viewReq(p){const mt=/tenant/i.test(p.d+p.tags.join());return `<div class="doc"><h4>Purpose</h4><p>${esc(p.d)}</p><h4>Users</h4><ul>${p.roles.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><h4>Functional requirements</h4><div class="rq">${(p.scr.length?p.scr:["Main screen"]).map((s,i)=>`<b>FR-${String(i+1).padStart(2,'0')}</b><span><strong>${esc(s)}:</strong> ${p.fr?esc(p.fr[i]):fr[kind(s)](matchEnt(p,s))}</span>`).join('')}</div><h4>Non-functional requirements</h4><ul><li>Pages load in under 2 seconds with 1,000 records.</li><li>Every create, edit and delete is logged with user and time.</li>${mt?'<li>Tenant isolation: no user can read or change another tenant\'s data.</li>':''}${/AI|RAG/.test(p.tags.join())?'<li>Every AI answer shows its source; if nothing matches, it says so instead of guessing.</li>':''}<li>Works on phone and desktop screens.</li></ul><h4>Acceptance</h4><ul>${p.steps.map(s=>`<li>${esc(s)} is done and demoed.</li>`).join('')}</ul></div>`}
+const viewStories=p=>`<div class="sect">${p.scr.slice(0,8).map((s,i)=>{const r=p.roles[i%p.roles.length],k=kind(s),e=matchEnt(p,s);return `<div class="story">As a <b>${esc(r.toLowerCase())}</b>, I want to ${verb[k]} ${k==="chat"||k==="login"?"the app":label(e).toLowerCase()+" records"} on the <b>${esc(s)}</b> screen, so that I can do my work without asking someone else.<small>Done when: ${k==="form"?"invalid input shows an error and valid input saves":k==="list"?"search returns matches in under a second":k==="chat"?"each answer shows a source":"the screen shows correct sample data"}.</small></div>`}).join('')}</div>`;
+const prompt=p=>`Build "${p.t}".\n\nGoal: ${p.d}\n\nUsers and roles: ${p.roles.join(', ')}.\n\nData model:\n${ents(p).map(e=>`- ${e}(Id, ${fields(p,e).map(f=>f.fk?f.n+'Id → '+f.n:f.n).join(', ')})`).join('\n')}\n\nScreens:\n${p.scr.map(s=>'- '+s).join('\n')}\n\nArchitecture:\n${p.arch.map(l=>`- ${l[0]}: ${l.slice(1).join(', ')}`).join('\n')}\n\nBuild in this order: ${p.steps.join(' → ')}.\nUse sample data. Ask before adding anything not listed here.`;
+const viewPrompt=p=>`<p style="margin-top:0">Paste this into your AI coding assistant to scaffold the project.</p><div class="row"><button class="btn" data-copy="pr">Copy prompt</button><span class="meta" id="cpm"></span></div><pre class="code" id="pr">${esc(prompt(p))}</pre>`;
+const viewPart=(p,i)=>{const [t,s]=p.parts[i];return `<div class="doc"><h4>Part ${i+1}: ${esc(t)}</h4><ol>${s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`};
+const viewOver=p=>`<div class="sect"><p style="margin:0;font-size:17px">${esc(p.d)}</p><div class="two"><div><h4>${p.guide?'Parts':p.hide?'Phases':'Screens'}</h4><ul>${(p.parts?p.parts.map((x,i)=>`Part ${i+1}: `+x[0]):p.scr).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div><div><h4>Data entities</h4><ul>${ents(p).map(s=>`<li>${s}</li>`).join('')}</ul><h4 style="margin-top:16px">Roles</h4><ul>${p.roles.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div><div><h4>Build order</h4><div class="flow">${p.steps.map((s,i)=>(i?'<i>→</i>':'')+`<span>${esc(s)}</span>`).join('')}</div></div></div>`;
+const TABS=p=>p.guide?[["over","Overview"],...p.parts.map((x,i)=>["part"+i,"Part "+(i+1)]),["arch","Architecture"],["data","Data diagram"]]:p.hide?[["over","Overview"],["req","Requirements"],["arch","Architecture"],["data","Data diagram"]]:[["over","Overview"],["app","App"],["arch","Architecture"],["data","Data diagram"],["req","Requirements"],["stories","User stories"],["prompt","Build prompt"]];
+const LINK={Dashboard:"app",App:"app",Login:"app",["Survey list"]:"app",Architecture:"arch",["Data diagram"]:"data",Requirements:"req",["User stories"]:"stories",Workflow:"over",["Build prompt"]:"prompt","Part 1":"part0","Part 2":"part1","Part 3":"part2","Part 4":"part3"};
+let cur=null,tab="over",scr="";
 const dlg=$("#dlg");
-const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;$("#dk").textContent=p.cat+' · '+p.n;$("#dt").textContent=p.t;
-$("#dbody").innerHTML=`<p style="margin:0">${p.d}</p><div class="two"><div><h4>${p.guide||p.hide?'Parts':'Screens'}</h4><ul>${p.scr.map(s=>`<li>${s}</li>`).join('')}</ul></div><div><h4>Data entities</h4><ul>${p.ent.map(s=>`<li>${s}</li>`).join('')}</ul></div></div><div><h4>Build order</h4><div class="flow">${p.steps.map(s=>`<span>${s}</span>`).join('')}</div></div>`;
-dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();open(b.dataset.open)}});
+function render(){const p=cur;$("#tabs").innerHTML=TABS(p).map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join('');
+ const b=$("#dbody");b.innerHTML=tab==="app"?viewApp(p,scr):tab==="arch"?viewArch(p):tab==="data"?viewData(p):tab==="req"?viewReq(p):tab==="stories"?viewStories(p):tab==="prompt"?viewPrompt(p):tab.startsWith("part")?viewPart(p,+tab.slice(4)):viewOver(p);
+ b.scrollTop=0;ro.disconnect();if(tab==="data"){ro.observe($("#erd"));requestAnimationFrame(drawErd)}}
+function open(id,t,s){const p=P.find(x=>x.id===id);if(!p)return;cur=p;tab=t&&TABS(p).some(x=>x[0]===t)?t:"over";scr=s||p.scr[0]||"";$("#dk").textContent=p.cat+" · "+p.n;$("#dt").textContent=p.t;render();if(!dlg.open)dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
+const list=P.filter(p=>!p.hide),cats=["All",...new Set(list.map(p=>p.cat))];let cat="All";
+const drawChips=()=>$("#chips").innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+function draw(){const s=$("#q").value.trim().toLowerCase(),r=list.filter(p=>(cat==="All"||p.cat===cat)&&(!s||(p.t+p.d+p.tags.join(' ')).toLowerCase().includes(s)));
+ $("#grid").innerHTML=r.map(p=>`<article class="card"><div class="top"><span>${p.cat}${p.lvl?' · '+p.lvl:''}</span>${p.nw?'<span class="new">New</span>':p.guide?'<span class="new">Guide</span>':''}</div><h3><button data-open="${p.id}">${p.t}</button></h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}<span>${p.n}</span></div><div class="links">${p.links.map(l=>`<button data-open="${p.id}" data-tab="${LINK[l]||'over'}"${p.scr.includes(l)?` data-scr="${l}"`:''}>${l}</button>`).join('')}</div></article>`).join('');
+ $("#empty").hidden=r.length>0}
+const EX=[["Build a searchable list","Beginner","30 min","stocklens",["Create the Item entity with Name, Category, Stock and UnitPrice.","Add a list screen with a search box that filters by name.","Add sort by Stock and a page size of 20.","Check: searching 'led' shows only LED panels."]],["Inline quick edit","Beginner","40 min","stocklens",["Add an edit icon to each row.","Open a side panel with Stock and ReorderLevel fields.","Save without leaving the list and refresh the row.","Check: the row shows the new value at once."]],["Low-stock rule","Beginner","20 min","stocklens",["Flag items where Stock is below ReorderLevel.","Show a yellow badge in the list.","Add a dashboard count of flagged items."]],["Order totals","Intermediate","45 min","tradewind-1",["Add OrderLine with Qty and Price.","Compute line total = Qty × Price.","Compute order Total as the sum of lines.","Check: changing a quantity updates the total."]],["Role-based menu","Intermediate","60 min","tradewind-2",["Create Admin, Logistics manager and Sales clerk roles.","Hide the Users and Roles screens from non-admins.","Block the same actions on the server, not only in the menu.","Check: a sales clerk gets an error calling the user API directly."]],["Spreadsheet upload with an async job","Advanced","90 min","survey",["Upload the file to storage and create an UploadJob row with status Open.","Process the file in a background job, row by row.","Set status Done or On hold, and log row errors.","Check: the page stays responsive during a 5,000-row upload."]],["Tenant filter test","Intermediate","30 min","kestrel-bc",["Create two tenants with one announcement each.","Sign in as a user of the first tenant.","Try to open the second tenant's announcement by its Id.","Check: the app returns not found, not the record."]],["Answer with sources","Advanced","90 min","docpilot",["Split a document into chunks of about 500 tokens with 50 overlap.","Embed and index the chunks.","For a question, fetch the top 4 chunks and send them with the question to the LLM.","Show the page number of each chunk used."]]];
+$("#exList").innerHTML=EX.map(([t,l,m,pid,s])=>`<details><summary><b>${t}</b><span class="pill">${l}</span><span class="meta">${m}</span></summary><div class="bd"><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="row" style="margin:14px 0 0"><button class="btn ghost" data-open="${pid}" data-tab="app">Open the project</button></div></div></details>`).join('');
+const HOW=[["Read a data diagram",["Each box is a table; the first row is its key.","A field ending in Id with an arrow points to another table.","The line between boxes means one of the first has many of the second.","Build tables with no arrows first, then the ones that point to them."]],["Tenant isolation checklist",["Every tenant-owned table has a TenantId column.","Set TenantId from the signed-in user, never from the request body.","Filter every query by TenantId in the server.","Write one test that tries to read another tenant's record."]],["Chunking for retrieval",["Start with about 500 tokens per chunk and 50 overlap.","Keep headings with the text under them.","Store the page number and document name on each chunk.","Test with 10 real questions before tuning sizes."]],["Set up company single sign-on",["Register the app with your identity provider (OIDC).","Add a redirect URI per environment.","Map the sub, email and tenant claims to your User table.","Keep the client secret in a secret store."]],["Background jobs that do not lose work",["Create a job row before starting the work.","Process in small batches and save progress after each.","Retry failed batches up to three times, then mark the job On hold.","Show job status on screen so users do not upload twice."]]];
+$("#howList").innerHTML=HOW.map(([t,s])=>`<details><summary><b>${t}</b><span class="meta">${s.length} steps</span></summary><div class="bd"><ol>${s.map(x=>`<li>${x}</li>`).join('')}</ol></div></details>`).join('');
+$("#apiP").innerHTML=list.map(p=>`<option value="${p.id}">${p.t}</option>`).join('');
+const slug=s=>s.replace(/([a-z])([A-Z])/g,'$1-$2').toLowerCase();
+function drawApis(){const p=P.find(x=>x.id===$("#apiP").value);$("#apiList").innerHTML=ents(p).map(e=>{const u=`/v1/${p.id}/${slug(e)}s`;return `<div class="ep"><div><span class="m">GET</span><code>${u}</code></div><button class="btn ghost" data-try="${e}">Try</button><pre class="code" hidden id="api-${e}"></pre></div>`}).join('')}
+$("#apiP").addEventListener('change',drawApis);
+const ask=q=>{const w=q.toLowerCase().split(/\W+/).filter(x=>x.length>2);let best=list[0],sc=-1;list.forEach(p=>{const t=(p.t+' '+p.d+' '+p.tags.join(' ')).toLowerCase();const s=w.reduce((a,x)=>a+(t.includes(x)?1:0),0);if(s>sc){sc=s;best=p}});return {question:q,match:{id:best.id,title:best.t,score:sc},screens:best.scr,entities:ents(best),build_order:best.steps,docs:{requirements:`/v1/${best.id}/requirements`,architecture:`/v1/${best.id}/architecture`}}};
+const runAsk=()=>{$("#agentOut").textContent=JSON.stringify(ask($("#agentQ").value||""),null,2)};
+$("#agentEx").innerHTML=["inventory inline edit","spreadsheet upload timer sync","single sign-on","answer questions from a document"].map(x=>`<button class="btn ghost" data-ask="${x}">${x}</button>`).join('');
+$("#agentF").addEventListener('submit',e=>{e.preventDefault();runAsk()});
+const VIEWS=["exercises","apis","agent","howto"];
+function route(){const h=location.hash.slice(1),pg=VIEWS.includes(h)?h:"";$("#v-main").hidden=!!pg;VIEWS.forEach(v=>$("#v-"+v).hidden=v!==pg);
+ document.querySelectorAll('#nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===(pg||(h==="projects"?"projects":""))));
+ if(pg)scrollTo(0,0);else if(h==="projects")$("#projects").scrollIntoView();}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const t=e.target;
+ const o=t.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open,o.dataset.tab,o.dataset.scr);return}
+ const tb=t.closest('[data-tab]');if(tb&&tb.closest('#tabs')){tab=tb.dataset.tab;render();return}
+ const sc=t.closest('[data-scr]');if(sc&&cur){scr=sc.dataset.scr;render();return}
+ const c=t.closest('[data-c]');if(c){cat=c.dataset.c;drawChips();draw();return}
+ const tr=t.closest('[data-try]');if(tr){const p=P.find(x=>x.id===$("#apiP").value),pre=$("#api-"+tr.dataset.try);pre.hidden=!pre.hidden;pre.textContent=JSON.stringify({data:rows(p,tr.dataset.try,3).map((r,i)=>({id:i+1,...r})),page:1,total:3},null,2);tr.textContent=pre.hidden?"Try":"Hide";return}
+ const a=t.closest('[data-ask]');if(a){$("#agentQ").value=a.dataset.ask;runAsk();return}
+ const cp=t.closest('[data-copy]');if(cp){navigator.clipboard.writeText($("#"+cp.dataset.copy).textContent).then(()=>$("#cpm").textContent="Copied.",()=>$("#cpm").textContent="Copy failed. Select the text and copy it.");}
+});
 $("#dx").addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-drawChips();draw();
+$("#q").addEventListener('input',draw);
+drawChips();draw();drawApis();route();
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
