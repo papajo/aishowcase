@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enterprise practice projects</title>
+<meta name="claude:search" content="A practice hub page listing enterprise app mockups to study and rebuild: ERP, inventory, AI knowledge assistants, multi-tenant admin and single sign-on. Visitors filter and search project cards and open a detail panel with screens, data entities and build steps. Clean white layout with a yellow accent, like a course catalog or project library.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#e3e7eb,#262d35);--panel:light-dark(#f5f7f9,#171d23);--y:#ffd84a;--slate:light-dark(#2b3640,#c9d2da)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}h1,h2,h3{line-height:1.08;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.logo i::after{content:"";width:12px;height:12px;background:var(--y);border-radius:3px}
+.logo small{display:block;font-weight:500;font-size:13px;color:var(--mute);line-height:1}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;color:var(--slate)}
+nav a:hover,nav a.on{background:var(--panel);color:var(--ink)}
+nav .cta{background:var(--ink);color:var(--bg)}nav .cta:hover{background:var(--ink);color:var(--bg);opacity:.9}
+@media(max-width:760px){nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:8px}nav a{flex:none}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><i></i><span>Kestrel Labs<small>Enterprise practice hub</small></span></a>
+  <nav aria-label="Main">
+    <a class="on" href="#projects">Projects</a><a href="#top">Exercises</a><a href="#top">Sample APIs</a><a href="#top">Agent API</a><a href="#top">How to</a><a href="#top">Log in</a><a class="cta" href="#top">Main site</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding:48px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:none}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin-bottom:18px}
+.hero p{font-size:17px;color:var(--slate);max-width:52ch;margin:0 0 24px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}.stats b{font-size:30px;display:block;line-height:1}.stats span{font-size:14px;color:var(--mute)}
+.mock{border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 20px 50px -24px #0005;overflow:hidden}
+.bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.scr{display:grid;grid-template-columns:120px minmax(0,1fr);min-height:300px}
+.side{border-right:1px solid var(--line);padding:14px 10px;font-size:13px;color:var(--mute)}
+.side div{padding:6px 8px;border-radius:6px}.side .on{background:var(--y);color:#101418;font-weight:700}
+.main{padding:16px;display:grid;gap:12px;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}.kpi small{font-size:13px;color:var(--mute)}.kpi b{display:block;font-size:20px}
+.rows{background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:13px}
+.rows div{display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}.rows div:first-child{border:0;color:var(--mute);font-weight:700}
+.pill{justify-self:start;padding:1px 8px;border-radius:99px;background:var(--panel);font-weight:700}.pill.w{background:var(--y);color:#101418}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.scr{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="crumb"><a href="#top">Home</a> / Enterprise projects</div>
+    <h1>Real mockups. Real complexity.</h1>
+    <p>Complete enterprise app mockups with screens, navigation, data flows and architecture notes. Study each one, then rebuild it on the low-code platform or stack you are learning.</p>
+    <div class="stats"><div><b>11</b><span>projects</span></div><div><b>66</b><span>screens</span></div><div><b>9</b><span>course phases</span></div></div>
+  </div>
+  <div class="mock" aria-label="Sample project screen: export order dashboard">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="scr">
+      <div class="side"><div class="on">Dashboard</div><div>Purchase orders</div><div>Sales orders</div><div>Vendors</div><div>Customers</div><div>Items</div><div>Reports</div></div>
+      <div class="main">
+        <div class="kpis"><div class="kpi"><small>Open POs</small><b>128</b></div><div class="kpi"><small>Shipped</small><b>342</b></div><div class="kpi"><small>Late</small><b>9</b></div></div>
+        <div class="rows"><div><span>Order</span><span>Customer</span><span>Status</span></div><div><span>SO-24081</span><span>Harbor Foods</span><span class="pill w">In transit</span></div><div><span>SO-24079</span><span>Pinecrest Ltd</span><span class="pill">Packed</span></div><div><span>PO-11302</span><span>Delta Fibers</span><span class="pill">Approved</span></div><div><span>SO-24075</span><span>Orbit Retail</span><span class="pill">Delivered</span></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.feat{background:var(--ink);color:var(--bg)}
+.feat .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+.feat small{color:var(--y);font-weight:700;font-size:14px}.feat h2{font-size:26px;margin:4px 0}.feat p{margin:0;opacity:.8;max-width:60ch}
+.btn{display:inline-block;background:var(--y);color:#101418;border:0;border-radius:10px;padding:12px 18px;font-weight:700;text-decoration:none;min-height:44px}
+.phases{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}.phases span{width:30px;height:8px;border-radius:4px;background:var(--y)}
+</style>
+<section class="feat"><div class="wrap">
+  <div>
+    <small>Featured course build</small>
+    <h2>Kestrel Labs technical product requirement</h2>
+    <p>One fictional company, nine phases. Build a full product family: back office, onboarding, announcements, AI helpdesk and single sign-on.</p>
+    <div class="phases" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+  <button class="btn" data-open="kestrel-trd">View requirement</button>
+</div></section>
+
+<style>
+.tip{padding:32px 0 8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{background:var(--panel);border-radius:12px;padding:16px}
+.steps b{display:block;margin-bottom:4px}.steps span{font-size:14px;color:var(--mute)}
+.tip h2{font-size:20px;margin-bottom:12px}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="tip"><div class="wrap">
+  <h2>How to use these projects</h2>
+  <div class="steps">
+    <div><b>Open a mockup</b><span>Click through every screen and menu.</span></div>
+    <div><b>Map the data</b><span>List entities, fields and relations. Check the data diagram.</span></div>
+    <div><b>Find the logic</b><span>Spot validations, roles, timers and integrations.</span></div>
+    <div><b>Rebuild it</b><span>Recreate it on your platform, then compare.</span></div>
+  </div>
+</div></section>
+
+<style>
+.list{padding:32px 0 56px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 20px}
+.tools h2{font-size:32px;margin-right:auto}
+#q{font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:240px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg);text-align:left;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px #0006}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.new{background:var(--y);color:#101418;font-weight:800;padding:1px 8px;border-radius:99px}
+.card h3{font-size:19px}.card p{margin:0;font-size:15px;color:var(--slate)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.tags span{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--panel)}
+.links{display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.links button{border:0;background:none;color:var(--ink);font-size:14px;font-weight:700;padding:6px 8px;border-radius:6px;min-height:36px}.links button:hover{background:var(--panel)}
+.empty{color:var(--mute);padding:20px 0}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section class="list" id="projects"><div class="wrap">
+  <div class="tools"><h2>Enterprise projects</h2><input id="q" type="search" placeholder="Search projects" aria-label="Search projects"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No projects match. Try another filter.</p>
+  <p class="note">All companies, products and data shown are fictional samples.</p>
+</div></section>
+
+<style>
+.more{background:var(--y);color:#101418}
+.more .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:32px}
+.more h2{font-size:28px}.more .btn{background:#101418;color:#fff}
+</style>
+<section class="more"><div class="wrap"><div><h2>Looking for guided exercises?</h2><p style="margin:4px 0 0">Short, focused tasks with step-by-step help.</p></div><a class="btn" href="#top">Go to exercises</a></div></section>
+
+<style>
+footer{padding:40px 0 28px;border-top:1px solid var(--line);font-size:14px}
+.cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px}
+.cols h4{margin:0 0 8px;font-size:14px}.cols a{display:block;text-decoration:none;color:var(--mute);padding:3px 0}.cols a:hover{color:var(--ink)}
+.cols p{color:var(--mute);max-width:36ch}
+.copy{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#top" style="color:var(--ink)"><i></i><span>Kestrel Labs</span></a><p>A free practice hub with projects, exercises, sample APIs and how-to guides for enterprise app builders.</p></div>
+    <div><h4>Practice</h4><a href="#projects">Projects</a><a href="#top">Exercises</a><a href="#top">Sample APIs</a><a href="#top">How-to guides</a></div>
+    <div><h4>Projects</h4><a href="#projects" data-open="tradewind-1">Tradewind phase 1</a><a href="#projects" data-open="tradewind-2">Tradewind phase 2</a><a href="#projects" data-open="stocklens">StockLens</a><a href="#projects" data-open="survey">Survey 2026</a></div>
+    <div><h4>Community</h4><a href="#top">Main site</a><a href="#top">Video channel</a><a href="#top">Newsletter</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Kestrel Labs (sample brand)</span><span>Low-code · Enterprise patterns · Practice hub</span></div>
+</div></footer>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;max-width:720px;width:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0007}
+dialog::backdrop{background:#101418aa}
+.dh{background:var(--ink);color:var(--bg);padding:22px 24px;position:relative}
+.dh small{color:var(--y);font-weight:700}.dh h3{font-size:26px;margin-top:4px;padding-right:44px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;border:0;background:#ffffff22;color:inherit;font-size:22px}
+.db{padding:20px 24px 24px;display:grid;gap:18px}
+.db h4{margin:0 0 6px;font-size:15px}.db ul{margin:0;padding-left:20px}.db li{margin:2px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.flow{display:flex;flex-wrap:wrap;gap:6px}.flow span{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:14px}.flow span:first-child{background:var(--y);color:#101418;font-weight:700}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><small id="dk"></small><h3 id="dt"></h3><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="dbody"></div></dialog>
+
+<script>
+{
+const P=[
+{id:"tradewind-1",t:"Tradewind Export Suite, phase 1",cat:"ERP",lvl:"Beginner to intermediate",n:"11 screens",d:"Import and export ERP with purchase orders, sales orders, vendors, customers, items, categories and reports.",tags:["ERP","CRUD","Reports"],links:["Dashboard","Architecture","Data diagram"],scr:["Dashboard","Purchase order list","Purchase order detail","Sales order list","Sales order detail","Vendors","Customers","Items","Categories","Reports","Settings"],ent:["Vendor","Customer","Item","Category","PurchaseOrder","SalesOrder","OrderLine"],steps:["Model entities","Build lists","Build detail forms","Order totals logic","Reports"]},
+{id:"tradewind-2",t:"Tradewind Export Suite, phase 2",cat:"ERP",lvl:"Intermediate to advanced",n:"13 screens",d:"Adds a logistics dashboard with shipment tracking, role-based user management, advanced reports and integration patterns.",tags:["ERP+","Roles","Integrations"],links:["Dashboard","Architecture","Data diagram"],scr:["Logistics dashboard","Shipment tracker","Shipment detail","Carrier list","Users","Roles","Permissions","Advanced reports","Export to file","Audit log","Notifications","Integration settings","Profile"],ent:["Shipment","Carrier","TrackingEvent","User","Role","Permission","AuditLog"],steps:["Extend phase 1 model","Roles and permissions","Tracking timeline","Carrier REST sync","Advanced reports"]},
+{id:"stocklens",t:"StockLens: inventory correction tool",cat:"Inventory",lvl:"Beginner",n:"3 screens",d:"Stock dashboard, low-stock alerts, an inline quick-edit panel, and item and category management. Good practice for list views and inline editing.",tags:["Inventory","Inline edit","Lists"],links:["Dashboard"],scr:["Stock dashboard","Items with quick edit","Categories"],ent:["Item","Category","StockAdjustment"],steps:["Model items","List with filters","Inline edit panel","Low-stock rule"]},
+{id:"survey",t:"Survey 2026: 10 enterprise integration patterns",cat:"Full stack",lvl:"Advanced",n:"4 screens",nw:1,d:"Async file processing with a workflow engine, cloud file upload, timer-based vendor sync, REST and JSON, spreadsheet import and export, and a live KPI dashboard.",tags:["Async jobs","File storage","Timers","REST"],links:["Dashboard","Login","Survey list"],scr:["Login","KPI dashboard","Survey list","Survey upload"],ent:["Survey","Respondent","UploadJob","Vendor","SyncLog"],steps:["Upload to storage","Queue async job","Parse spreadsheet","Timer sync","Live KPIs"]},
+{id:"campusmind",t:"CampusMind: AI-powered campus helpdesk",cat:"AI",n:"6 screens",nw:1,d:"Support and knowledge platform for colleges. Students raise tickets and an AI assistant answers from uploaded documents through a retrieval pipeline. Three requirement phases.",tags:["AI","RAG","Vector search","Tickets"],links:["App","Requirements"],scr:["Student home","Raise ticket","My tickets","AI assistant chat","Admin documents","Ticket queue"],ent:["Student","Ticket","Document","Chunk","ChatMessage"],steps:["Ticketing basics","Document upload","Chunk and index","Ask with sources","Hand off to staff"]},
+{id:"kestrel-bo",t:"Kestrel Backoffice: multi-product administration",cat:"Multi-tenant",n:"5 screens",d:"Manage products, roles, tenants, tenant admins, provisioning and back-office access from one place.",tags:["Standalone","C# web app","SQL database"],links:["App","Requirements","User stories","Architecture"],scr:["Products","Tenants","Tenant admins","Roles","Provisioning"],ent:["Product","Tenant","TenantAdmin","Role","Provisioning"],steps:["Tenant model","Product catalog","Admin invites","Provisioning flow"]},
+{id:"kestrel-bc",t:"Kestrel Broadcast: multi-tenant announcements",cat:"Multi-tenant",n:"3 screens",d:"A small announcements product used to teach web development, cloud VM deployment, tenant isolation and shared sign-on with CampusMind.",tags:["Phase 9","C# web app","SSO"],links:["App","Requirements","Architecture"],scr:["Announcements","Compose","Audience settings"],ent:["Announcement","Tenant","Audience"],steps:["Tenant filter on every query","Compose and publish","Deploy to a VM","Add sign-on"]},
+{id:"kestrel-sso",t:"Kestrel SSO: one login across products",cat:"Security",n:"Guide, 4 parts",guide:1,d:"Not a project but a cross-product epic. One company login across all Kestrel products using standard OpenID Connect.",tags:["OIDC","SSO","Provisioning"],links:["Part 1","Part 2","Part 3","Part 4"],scr:["Part 1: identity provider setup","Part 2: database and user provisioning","Part 3: Broadcast login","Part 4: CampusMind login"],ent:["User","Tenant","ProductAccess"],steps:["Register app","Map claims","Provision users","Wire each product"]},
+{id:"kestrel-ob",t:"Kestrel Onboard: student onboarding",cat:"Multi-tenant",n:"3 screens",d:"Tenant-isolated student profiles and document management with product-specific roles.",tags:["Multi-tenant","File storage","Roles"],links:["App","Requirements","User stories","Architecture"],scr:["Student list","Student profile","Documents"],ent:["Student","Document","Tenant","Role"],steps:["Profile model","Secure file upload","Role checks","Tenant isolation tests"]},
+{id:"docpilot",t:"DocPilot: document knowledge assistant",cat:"AI",n:"2 pages",nw:1,d:"Public, no-login, no-database app. Upload one document, chunk and index it, then ask questions answered through vector search and an LLM.",tags:["AI","MVC web app","Vector search"],links:["App","Architecture","Workflow"],scr:["Upload","Ask"],ent:["In-memory index only"],steps:["Upload","Chunk","Embed and index","Retrieve top chunks","Answer with citations"]},
+{id:"kestrel-one",t:"KestrelONE: enterprise AI knowledge platform",cat:"AI",n:"16 screens",nw:1,d:"Multi-tenant SaaS for five public-sector departments. Tenant admins upload PDF and Word files; staff query them through an AI chat. Includes a companion mobile app.",tags:["AI","Multi-tenant","Mobile"],links:["App","Requirements"],scr:["Login","Department picker","Home","AI chat","Chat history","Sources viewer","Admin dashboard","Document library","Upload","Index status","Users","Roles","Usage","Settings","Mobile chat","Mobile history"],ent:["Department","User","Document","Chunk","Conversation","UsageRecord"],steps:["Tenant setup","Document pipeline","Chat with sources","Usage limits","Mobile app"]},
+{id:"kestrel-trd",t:"Kestrel Labs technical product requirement",cat:"Course",n:"9 phases",hide:1,d:"The full product family built over nine phases.",tags:[],links:[],scr:["1 Back office","2 Tenants and roles","3 Onboarding","4 File storage","5 AI helpdesk","6 Retrieval pipeline","7 Reporting","8 Deployment","9 Broadcast and SSO"],ent:["Product","Tenant","User","Role","Document"],steps:["Read the requirement","Plan the data","Build phase by phase","Review against the spec"]}
+];
+const $=s=>document.querySelector(s),list=P.filter(p=>!p.hide);
+const cats=["All",...new Set(list.map(p=>p.cat))];let cat="All";
+const chips=$("#chips"),grid=$("#grid"),q=$("#q");
+const drawChips=()=>chips.innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+const draw=()=>{const s=q.value.trim().toLowerCase();const r=list.filter(p=>(cat==="All"||p.cat===cat)&&(!s||(p.t+p.d+p.tags.join(' ')).toLowerCase().includes(s)));
+grid.innerHTML=r.map(p=>`<article class="card"><div class="top"><span>${p.cat}${p.lvl?' · '+p.lvl:''}</span>${p.nw?'<span class="new">New</span>':p.guide?'<span class="new">Guide</span>':''}</div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}<span>${p.n}</span></div><div class="links">${p.links.map(l=>`<button data-open="${p.id}">${l}</button>`).join('')}</div></article>`).join('');
+$("#empty").hidden=r.length>0};
+chips.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;drawChips();draw()});
+q.addEventListener('input',draw);
+const dlg=$("#dlg");
+const open=id=>{const p=P.find(x=>x.id===id);if(!p)return;$("#dk").textContent=p.cat+' · '+p.n;$("#dt").textContent=p.t;
+$("#dbody").innerHTML=`<p style="margin:0">${p.d}</p><div class="two"><div><h4>${p.guide||p.hide?'Parts':'Screens'}</h4><ul>${p.scr.map(s=>`<li>${s}</li>`).join('')}</ul></div><div><h4>Data entities</h4><ul>${p.ent.map(s=>`<li>${s}</li>`).join('')}</ul></div></div><div><h4>Build order</h4><div class="flow">${p.steps.map(s=>`<span>${s}</span>`).join('')}</div></div>`;
+dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();open(b.dataset.open)}});
+$("#dx").addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+drawChips();draw();
+}
+</script>
+</body>
+</html>
