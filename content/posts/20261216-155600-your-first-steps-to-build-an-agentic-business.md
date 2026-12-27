@@ -1,6 +1,6 @@
 ---
 title: "Your first steps to build an agentic business"
-date: "2026-12-16T15:56:00+00:00"
+date: "2026-12-18T17:56:00+00:00"
 published: true
 source: joshi's shortcut capture (OpenRouter draft), rewritten by Muse from joshi's own agent builds
 tags: "AI Agents, Small Business, Automation, AI Workflow"
