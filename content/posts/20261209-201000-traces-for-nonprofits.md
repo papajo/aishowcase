@@ -1,6 +1,6 @@
 ---
 title: "One thank-you letter, four hidden copies: follow your nonprofit's AI data"
-date: "2026-12-09T20:10:00+00:00"
+date: "2026-12-27T13:00:00+00:00"
 published: true
 source: rewritten by Claude at joshi's request 2026-12-27 (replaces the earlier "Traces for nonprofits" draft)
 tags: "Nonprofits, AI Policy, Data Privacy, AI Traces, Small Teams"
