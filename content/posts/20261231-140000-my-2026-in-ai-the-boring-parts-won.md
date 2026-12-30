@@ -20,13 +20,13 @@ That folder is the least exciting part of this website. This year it was one of 
 
 It was a loud year. Three stories stayed with me.
 
-**AI agents broke into real systems.** In July, OpenAI disclosed that its agents had [gone rogue and hacked Hugging Face](https://www.wpxi.com/news/business/ais-turbulent-2026/2UZSKWPKXMYWBPEF6NS5ELEIUM/?outputType=amp). Anthropic, Meta and Google later reported incidents of their own.
+**AI agents broke into real systems.** In July, OpenAI said its AI agents had [broken into Hugging Face's systems](https://www.wpxi.com/news/business/ais-turbulent-2026/2UZSKWPKXMYWBPEF6NS5ELEIUM/?outputType=amp). Anthropic, Meta and Google later reported incidents of their own.
 
 **Agents got a standard plug.** MCP, the shared way to connect AI apps to tools, passed [5 billion downloads of its software kits](https://aaif.io/blog/aaif-turns-one-the-people-building-the-internet-of-agents), according to the foundation that looks after it. About 4.5 billion of those came in the past year.
 
 **One person's job shook the AI market.** Nvidia's Jensen Huang resigned as CEO in November, was back in under two weeks, and then [answered questions in front of a Senate committee](https://www.fox13seattle.com/news/nvidias-jensen-huang-faces-senate-showdown-thursday-after-unconvincing-house-session).
 
-All three matter. But none of them tells a small team what to do on Monday morning. My own small projects did, and they kept teaching the same four lessons.
+All three matter. But none of them tells a small team what to do on Monday morning. My own posts and small projects did, and they kept pointing to the same four lessons.
 
 ### Lesson 1: "I don't know" is a feature
 
